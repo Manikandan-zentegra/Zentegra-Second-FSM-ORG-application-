@@ -1,0 +1,3413 @@
+/*
+ * Author       : demo2zentegra
+ * Generated on : 27-Apr-2026 04:09:05
+ * Version      : 1.0
+ */
+ application "FSM Org"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+
+ 	forms
+	{
+		form Add_Organization
+		{
+			displayname = "Add Organization"
+			success message = "Organization Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Company_Name
+			(
+    			type = text
+				displayname = "Company Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Company_Started_Date
+			(
+    			type = date
+				displayname = "Company Started Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Website
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			LAN_Line_Number
+			(
+    			type = text
+				displayname = "LAN Line Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Company_Contact_Email
+			(
+    			type = email
+				displayname = "Company Contact Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Company_Address
+			(
+    			type = address
+				displayname = "Company Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Admin_Name
+			(
+    			type = name
+				displayname = "Admin Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Admin_Email
+			(
+    			type = email
+				displayname = "Admin Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Admin_Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Admin Phone Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Add"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Add_Technician
+		{
+			displayname = "Add Technician"
+			success message = "Technician Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Technician_Name
+			(
+    			type = name
+				displayname = "Technician Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Gender
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Male","Female"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Aadhar_Number
+			(
+				type = number
+				displayname = "Aadhar Number"
+				maxchar = 12
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Technician_Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Technician Phone Number "
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Technician_Email
+			(
+    			type = email
+				displayname = "Technician Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Emergency_Contact
+			(
+    			type = phonenumber
+				displayname = "Emergency Contact"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Technician_Address
+			(
+    			type = address
+				displayname = "Technician Address "
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Employee_ID
+			(
+    			type = text
+				displayname = "Employee ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Languages_Known
+			(
+				type = picklist
+				displayname = "Languages Known"
+				maxchar = 100
+				values = {"Tamil","Hindi","English"}
+				others option = true
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Service_Specialist
+			(
+				type = picklist	
+				displayname = "Service Specialist"
+				values  = Service_By_Organization.ID
+    			displayformat = [Service_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Add"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Cancel_My_Request
+		{
+			displayname = "Cancel My Request"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Customer_Email
+			(
+    			type = email
+				displayname = "Customer Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Selected_Service
+			(
+    			type = text
+				displayname = "Selected Service"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Prefered_Date
+			(
+    			type = date
+				displayname = "Prefered Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Prefered_Time
+			(
+    			type = time
+				displayname = "Prefered Time"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Fault
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Service_Priority
+			(
+    			type = text
+				displayname = "Service Priority"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Prefered_Language_For_Service
+			(
+    			type = text
+				displayname = "Prefered Language For Service"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Service_Order_ID
+			(
+    			type = text
+				displayname = "Service Order ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Above_Information_Are_Correct
+			(
+				type = radiobuttons
+				displayname = "Above Information Are Correct"
+				maxchar = 100
+				values = {"Yes","No"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Reason
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Cancel_My_Request
+			(
+    			type = checkbox
+				displayname = "Cancel My Request"
+				initial value = false
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Customer_Detail
+		{
+			displayname = "Customer Detail"
+			success message = "Customer Detail Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Name
+			(
+    			type = name
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Service_Address
+			(
+    			type = address
+				displayname = "Service Address"
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Customer_Request
+		{
+			displayname = "Customer Request"
+			success message = "Customer Request Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Customer_Email
+			(
+    			type = email
+				displayname = "Customer Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Select_Service
+			(
+				type = list	
+				displayname = "Select Service"
+				values  = Service_By_Organization.ID
+    			displayformat = [Service_Name]
+				sortorder = ascending
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Prefer_Date
+			(
+    			type = date
+				displayname = "Prefer Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Prefer_Time
+			(
+    			type = time
+				displayname = "Prefer Time"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Fault
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Service_Priority
+			(
+				type = picklist
+				displayname = "Service Priority"
+				maxchar = 100
+				values = {"High","Low"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Prefer_Language_For_Service
+			(
+				type = list	
+				displayname = "Prefer Language For Service"
+				values  = Add_Technician.ID
+    			displayformat = [Languages_Known]
+				sortorder = ascending
+				height = 60px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Additional_Instructions
+			(
+    			type = textarea
+				displayname = "Additional Instructions"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Service_Order_ID
+			(
+    			type = text
+				displayname = "Service Order ID"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Tech_Email
+			(
+    			type = email
+				displayname = "Tech Email"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Reschedule_My_Service
+		{
+			displayname = "Reschedule My Service"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Customer_Email_ID
+			(
+    			type = email
+				displayname = "Customer Email ID"
+				maxchar = 80
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Service_Name
+			(
+    			type = text
+				displayname = "Service Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Previous_Prefer_Date
+			(
+    			type = date
+				displayname = "Previous Prefer Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Previous_Prefer_Time
+			(
+    			type = time
+				displayname = "Previous Prefer Time"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Reason_For_Rescheduling
+			(
+    			type = textarea
+				displayname = "Reason For Rescheduling"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Reschedule_Date
+			(
+    			type = date
+				displayname = "Reschedule Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Reschedule_Time
+			(
+    			type = time
+				displayname = "Reschedule Time"
+				timedisplayoptions = "hh:mm:ss" 
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Additional_Instructions
+			(
+    			type = textarea
+				displayname = "Additional Instructions"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Service_By_Organization
+		{
+			displayname = "Service By Organization"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Select_Organization
+			(
+				type = picklist	
+				displayname = "Select Organization"
+				values  = Add_Organization.ID
+    			displayformat = [Company_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Service_Name
+			(
+    			type = text
+				displayname = "Service Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Service_Description
+			(
+    			type = textarea
+				displayname = "Service Description"
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Price
+			(
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Tax_Percent
+			(
+    			type = percentage
+				displayname = "Tax Percent"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Total_Amount
+			(
+				displayname = "Total Amount"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Service_To_Complete
+		{
+			displayname = "Service To Complete"
+			success message = "Data Added Successfully!"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Service_Completed1
+			(
+    			type = checkbox
+				displayname = "Service Completed "
+				initial value = false
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Travel_Charge
+			(
+				displayname = "Travel Charge"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Material_Costs
+			(
+				type = grid
+				displayname = "Material Costs"
+				Material_Name
+				(
+    				type = text
+					displayname = "Material Name"
+					width = medium
+				)
+				Material_Quantity
+				(
+					type = number
+					displayname = "Material Quantity"
+					width = medium
+				)
+				Price_Per_Material
+				(
+					displayname = "Price Per Material"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+				Total_Material_Cost
+				(
+					displayname = "Total Material Cost"
+					type = INR
+					format = commadotindian
+					width = medium
+				)
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Payment
+			(
+				type = section
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			All_Details_Are_Right
+			(
+    			type = checkbox
+				displayname = "All Details Are Right"
+				initial value = false
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Total_Amount_To_Pay
+			(
+				displayname = "Total Amount To Pay"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Payment_Type
+			(
+				type = picklist
+				displayname = "Payment Type"
+				maxchar = 100
+				values = {"UPI Payment","Debit Card Payment","Cash Payment"}
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			logo
+			(
+    			type = plaintext
+				value = "Add your Note here ..."
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Payment_QR_Code
+			(
+    			type = plaintext
+				value = "Add your Note here ..."
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Service_Completed
+			(
+				type = radiobuttons
+				displayname = "Service Completed "
+				maxchar = 100
+				values = {"Yes","Awaiting","No"}
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Organizations
+		{
+			displayName = "All Organizations"
+			show all rows from Add_Organization    
+			(
+				Company_Name as "Company Name"
+				Company_Started_Date as "Company Started Date"
+				Website
+				Phone_Number as "Phone Number"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				LAN_Line_Number as "LAN Line Number"
+				Company_Contact_Email as "Company Contact Email"
+				Company_Address  as "Company Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Admin_Name  as "Admin Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Admin_Email as "Admin Email"
+				Admin_Phone_Number as "Admin Phone Number"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+			)
+		}
+		default list Service_By_Organization_Report
+		{
+			displayName = "Service By Organization Report"
+			show all rows from Service_By_Organization    
+			(
+				Select_Organization as "Select Organization"
+				Service_Name as "Service Name"
+				Service_Description as "Service Description"
+				Price
+				Tax_Percent as "Tax Percent"
+				Total_Amount as "Total Amount"
+			)
+		}
+		default list All_Technicians
+		{
+			displayName = "All Technicians"
+			show all rows from Add_Technician    
+			(
+				Technician_Name  as "Technician Name"
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Gender
+				Aadhar_Number as "Aadhar Number"
+				Technician_Phone_Number as "Technician Phone Number "
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Technician_Email as "Technician Email"
+				Emergency_Contact as "Emergency Contact"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Technician_Address  as "Technician Address "
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Employee_ID as "Employee ID"
+				Languages_Known as "Languages Known"
+				Service_Specialist as "Service Specialist"
+			)
+		}
+		default list All_Customer_Details
+		{
+			displayName = "All Customer Details"
+			show all rows from Customer_Detail    
+			(
+				Name 
+	 			(
+	      			displayformat = [first_name+""+prefix+""+last_name+""+suffix]
+	 			)
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber 
+					linktodial = enable
+				)
+				Email
+				Service_Address  as "Service Address"
+	 			(
+	      			displayformat = [address_line_1+""+address_line_2+""+district_city+""+state_province+""+postal_Code+""+country]
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+			)
+		}
+		default list All_Customer_Requests
+		{
+			displayName = "All Customer Requests"
+			show all rows from Customer_Request    
+			(
+				Select_Service as "Select Service"
+				Prefer_Date as "Prefer Date"
+				Prefer_Time as "Prefer Time"
+				Fault
+				Service_Priority as "Service Priority"
+				Prefer_Language_For_Service as "Prefer Language For Service"
+				Additional_Instructions as "Additional Instructions"
+				Service_Order_ID as "Service Order ID"
+				Customer_Email as "Customer Email"
+				Tech_Email as "Tech Email"
+			)
+		}
+		default list Reschedule_My_Service_Report
+		{
+			displayName = "Reschedule My Service Report"
+			show all rows from Reschedule_My_Service    
+			(
+				Service_Name as "Service Name"
+				Previous_Prefer_Date as "Previous Prefer Date"
+				Previous_Prefer_Time as "Previous Prefer Time"
+				Reason_For_Rescheduling as "Reason For Rescheduling"
+				Reschedule_Date as "Reschedule Date"
+				Reschedule_Time as "Reschedule Time"
+				Additional_Instructions as "Additional Instructions"
+				Customer_Email_ID as "Customer Email ID"
+			)
+		}
+		list Service_Done
+		{
+			displayName = "Service Done"
+			show all rows from Customer_Request    
+			(
+				Select_Service as "Select Service"
+				(
+					width = 134px
+				)
+				Prefer_Date as "Prefer Date"
+				(
+					width = 126px
+				)
+				Prefer_Time as "Prefer Time"
+				(
+					width = 119px
+				)
+				Fault
+				(
+					width = 149px
+				)
+				Service_Priority as "Service Priority"
+				(
+					width = 143px
+				)
+				Prefer_Language_For_Service as "Prefer Language For Service"
+				(
+					width = 198px
+				)
+				Additional_Instructions as "Additional Instructions"
+				(
+					width = 282px
+				)
+				Service_Order_ID as "Service Order ID"
+				(
+					width = 200px
+				)
+				Customer_Email as "Customer Email"
+				Tech_Email as "Tech Email"
+				Select_Service.Price
+				(
+					width = 90px
+				)
+				Select_Service.Tax_Percent as "Tax Percent"
+				(
+					width = 120px
+				)
+				Select_Service.Total_Amount as "Total Amount"
+				(
+					width = 131px
+				)
+				custom action "Service Done"
+				(
+	  			workflow = Redirect_And_Invoice
+				show action in edit record menu = true
+				column header = "Service Done"
+				condition = (Select_Service.Service_Name is not null && Customer_Email is not null)
+				confirmation before execution
+				(
+					message for individual record = "Did You Complete This Service ?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+			)
+		}
+		default list Cancel_My_Request_Report
+		{
+			displayName = "Cancel My Request Report"
+			show all rows from Cancel_My_Request    
+			(
+				Prefered_Date as "Prefered Date"
+				Prefered_Time as "Prefered Time"
+				Selected_Service as "Selected Service"
+				Fault
+				Service_Priority as "Service Priority"
+				Prefered_Language_For_Service as "Prefered Language For Service"
+				Service_Order_ID as "Service Order ID"
+				Above_Information_Are_Correct as "Above Information Are Correct"
+				Cancel_My_Request as "Cancel My Request"
+				Reason
+				Customer_Email as "Customer Email"
+			)
+		}
+		default list Service_To_Complete_Report
+		{
+			displayName = "Service To Complete Report"
+			show all rows from Service_To_Complete    
+			(
+				Travel_Charge as "Travel Charge"
+				All_Details_Are_Right as "All Details Are Right"
+				Total_Amount_To_Pay as "Total Amount To Pay"
+				Payment_Type as "Payment Type"
+				Service_Completed as "Service Completed "
+				Service_Completed1 as "Service Completed "
+				Material_Costs.Material_Quantity as "Material Costs"
+			)
+		}
+		list Assign_Customer_Request_To_Technician
+		{
+			displayName = "Assign Customer Request To Technician"
+			show all rows from Customer_Request    
+			(
+				Select_Service as "Select Service"
+				(
+					width = 134px
+				)
+				Prefer_Date as "Prefer Date"
+				(
+					width = 126px
+				)
+				Prefer_Time as "Prefer Time"
+				(
+					width = 119px
+				)
+				Fault
+				(
+					width = 102px
+				)
+				Service_Priority as "Service Priority"
+				(
+					width = 143px
+				)
+				Prefer_Language_For_Service as "Prefer Language For Service"
+				(
+					width = 198px
+				)
+				Additional_Instructions as "Additional Instructions"
+				(
+					width = 231px
+				)
+				Service_Order_ID as "Service Order ID"
+				(
+					width = 213px
+				)
+				Customer_Email as "Customer Email"
+				(
+					width = 206px
+				)
+				Select_Service.Service_Name as "Service Name"
+				(
+					width = 133px
+				)
+				custom action "Assign Technician"
+				(
+	  			workflow = Assign_Technician_To_Fiel
+				show action in edit record menu = true
+				column header = "Assign Technician"
+				condition = (Fault is not null && Prefer_Date is not null && Prefer_Time is not null && Select_Service.Service_Name is not null && Prefer_Language_For_Service.Languages_Known is not null)
+				confirmation before execution
+				(
+					message for individual record = "Do You Want To Assign Technician To This Service  ${Fault}  ?"
+					confirm button text = "Yes"		
+					cancel button text = "No"
+				)
+				)
+				Prefer_Language_For_Service.Technician_Email as "Technician Email"
+				(
+					width = 243px
+				)
+			)
+		}
+	}
+	pages
+	{
+		page Home
+		{
+			displayname = "Home"
+			Content="<zml    \t\t\n\t\t\n\t\t\n\t\t\n\t\t\n>\n\t<layout>\n\t<row>\n\t<column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Company_Name is not null'\n\t  value = 'thisapp.Add_Organization.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'No. Of Organization'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel 1'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Service_Name is not null'\n\t  value = 'thisapp.Service_By_Organization.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'No. Of Service Provided By Organizations'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='34%'\n   \t>\n\t<panel elementName='Panel 2'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#FF4C2F'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#FF4C2F'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Aadhar_Number is not null'\n\t  value = 'thisapp.Add_Technician.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Employees'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel 3'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\tmargin = '0px'\n\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '51.9922px'\n\theight = '51.9922px'\n\ttype = 'icon'\n\tvalue = 'users-man-23'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Email is not null'\n\t  value = 'thisapp.Customer_Detail.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Customers In App'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel 4'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\tmargin = '0px'\n\n    borderColor = '#FFFFFF'\n    borderWidth = '0px'\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '51.9922px'\n\theight = '51.9922px'\n\ttype = 'icon'\n\tvalue = 'arrows-3-square-simple-right'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Fault is not null'\n\t  value = 'thisapp.Customer_Request.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Requests'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='34%'\n   \t>\n\t<panel elementName='Panel 5'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Service_Completed == &quot;Yes&quot;'\n\t  value = 'thisapp.Service_To_Complete.ID.count'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Service Done'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<report \n\telementName='Report'\n\n\t\n\ttitle = 'Assigning Technician To Customer'\n\t\n\t\ttitleColor = '#222326'\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'Assign_Customer_Request_To_Technician'\n\t\n\t\tiszreport = 'false'\n\theightType = 'custom'\n\theightValue = '600'\n\n/>\n</column>\n</row><row>\n\t<column\n   \t\t width='50%'\n   \t>\n\t<panel elementName='Panel 6'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginRight = '7px' \n\n\tcolor = '#FFFFFF'\n\tbgColor = '#2A70E7'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'business-gold'\n\tsize = '24px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc><pc \n\t\tpadding = '5px'\n\n\t\thAlign = 'left'\n>\n\t<pr \n\t>\n\t<pc \n\t\n\t\thAlign = 'left'\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Reschedule Service'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n\t\thAlign = 'left'\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '2px'\n\tpadding = '0px'\n\tcolor = '#2A70E7'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#2A70E7'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Reschedule_Date is not null'\n\t  value = 'thisapp.Reschedule_My_Service.ID.count'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='50%'\n   \t>\n\t<panel elementName='Panel 7'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\n>\n\t<image  \n\t\tmarginRight = '7px' \n\n\tcolor = '#FFFFFF'\n\tbgColor = '#2A70E7'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'business-gold'\n\tsize = '24px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc><pc \n\t\tpadding = '5px'\n\n\t\thAlign = 'left'\n>\n\t<pr \n\t>\n\t<pc \n\t\n\t\thAlign = 'left'\n>\n\t<text \n\n\tmargin = '0px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Service Cancelled'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n\t\thAlign = 'left'\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '2px'\n\tpadding = '0px'\n\tcolor = '#2A70E7'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tthousandsSeperator = 'LOCALE'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#2A70E7'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Cancel_My_Request == true'\n\t  value = 'thisapp.Cancel_My_Request.ID.count'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row><row>\n\t<column\n   \t\t width='100%'\n   \t>\n\t<report \n\telementName='Report 1'\n\n\t\n\ttitle = 'All Technicians'\n\t\n\t\ttitleColor = '#222326'\n\t\tappLinkName = 'thisapp'\n\t\tlinkName = 'All_Technicians'\n\t\n\t\tiszreport = 'false'\n\theightType = 'custom'\n\theightValue = '600'\n\n/>\n</column>\n</row><row>\n\t<column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel 8'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Total_Amount_To_Pay is not null'\n\t  value = 'thisapp.Service_To_Complete.Total_Amount_To_Pay.sum'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Amount Got'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='33%'\n   \t>\n\t<panel elementName='Panel 9'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Payment_Type == &quot;UPI Payment&quot;'\n\t  value = 'thisapp.Service_To_Complete.Total_Amount_To_Pay.sum'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total UPI Amount'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column><column\n   \t\t width='34%'\n   \t>\n\t<panel elementName='Panel 10'\n \n >\n\t<pr \n\t\t\twidth='fill'\n\t\theight='fill'\n>\n\t<pc \n\t\tpadding = '20px'\n\tbgColor = '#FFFFFF'\n\n\t\twidth = '100%'\n\t\thAlign = 'center'\n\t\tvAlign = 'middle'\n>\n\t<pr \n\t\t\twidth='auto'\n\t\theight='auto'\n>\n\t<pc \n\t\tpadding = '5px'\n\n>\n\t<pr \n\t>\n\t<pc \n\t\n>\n\t<image  \n\t\n\tcolor = '#FFFFFF'\n\tbgColor = '#0ABB51'\n\twidth = '52px'\n\theight = '52px'\n\ttype = 'icon'\n\tvalue = 'media-1-ticket-76'\n\tsize = '32px'\n\tcornerRadius = '26px'\n\ticonType = 'solid'\n/>\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#0ABB51'\n\tsize = '36px'\n\tbold = 'true' \n\ttype = 'Form Data'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\tdisplayType = 'actual'\n\tdecimalPlaces = '2'\n\tthousandsSeperator = 'COMMA'\n\tdecimalSeperator = 'DOT'\n\tnumberScale = 'none'\n\n\n\n    borderColor = '#0ABB51'\n    borderWidth = '0px'\n\n\t\tcriteria = 'Payment_Type == &quot;Cash Payment&quot;'\n\t  value = 'thisapp.Service_To_Complete.Total_Amount_To_Pay.sum'\n>\n</text>\n\n</pc>\n</pr><pr \n\t>\n\t<pc \n\t\n>\n\t<text \n\n\tmarginLeft = '0px'\n\tmarginRight = '0px' \n\tmarginBottom = '0px'\n\tmarginTop = '3px'\n\tpadding = '0px'\n\tcolor = '#333333'\n\tsize = '16px'\n\ttype = 'Text'\n\n\tbgColor = 'transparent'\n        bgColorType = 'noFill'\n\tcornerRadius = '0px'\n\n\n\n\n\n    borderColor = '#333333'\n    borderWidth = '0px'\n\n\t  value = 'Total Cash Payment'\n>\n</text>\n\n</pc>\n</pr>\n</pc>\n</pr>\n</pc>\n</pr>\n</panel>\n</column>\n</row>\n</layout>\n</zml>"
+		}
+	}
+
+
+		 functions
+		 {
+			 Deluge
+			 {
+				 void Integrate_with_books(int recID)
+                 {
+                 	// 1. Setup Variables
+                 	org_ID = "4837701000001660004";
+                 	connectionName = "zoho_books_connection123";
+                 	// 2. Fetch the specific Invoice record from Creator
+                 	inv_record = Service_To_Complete[ID == recID];
+                 	// 3. Prepare Line Items (Loop through your subform)
+                 	lineItemsList = List();
+                 	for each  row in inv_record.Material_Costs
+                 	{
+                 		rowMap = Map();
+                 		rowMap.put("name",row.Material_Name);
+                 		rowMap.put("rate",row.Total_Material_Cost);
+                 		rowMap.put("quantity",1);
+                 		lineItemsList.add(rowMap);
+                 	}
+                 	// 4. Add Service Price as a Line Item
+                 	lineItemsList.add({"name":"Service Charge","rate":inv_record.Total_Amount_To_Pay,"quantity":1});
+                 	// 5. Build the Main Invoice Map for Zoho Books
+                 	invoiceMap = Map();
+                 	// CRITICAL: Replace with a valid Customer ID from Books
+                 	invoiceMap.put("customer_id","4837701000000xxxxxx");
+                 	invoiceMap.put("date",today.toString("yyyy-MM-dd"));
+                 	invoiceMap.put("line_items",lineItemsList);
+                 	// 6. API Call using invokeurl
+                 	response = invokeurl
+                 	[
+                 		url :"https://www.zohoapis.com/books/v3/invoices?organization_id=" + org_ID
+                 		type :POST
+                 		parameters:invoiceMap.toString()
+                 		connection:"zoho_books_connection123"
+                 	];
+                 	// 7. Output the response to the console for debugging
+                 	info response.toString();
+                 }
+				 void Send_invoice(int ID)
+                 {
+                 }
+			 }
+		 }
+
+
+		workflow
+		{
+		form
+		{
+			Calculate_Material_Total as "Calculate Material Total"
+			{
+				type =  form
+				form = Service_To_Complete
+
+				record event = on add or edit
+
+				on user input of Material_Costs.Price_Per_Material
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(row.Material_Quantity != null && row.Price_Per_Material != null)
+										{
+											row.Total_Material_Cost=row.Material_Quantity * row.Price_Per_Material;
+										}
+										else if(row.Material_Quantity == null || row.Price_Per_Material == null)
+										{
+											row.Total_Material_Cost=null;
+										}
+										// EmployeeDetails = Employees [ ID != 0 ].sum(amount);
+										// input.Total = Service_Complete.Material_Cost[ID != 0].Sum(Service_Complete.Material_Cost.Total_Material_Cost);
+						)
+					}
+				}
+
+			}
+			Calculate_Total_Cost as "Calculate Total Cost"
+			{
+				type =  form
+				form = Service_To_Complete
+
+				record event = on add or edit
+
+				on user input of All_Details_Are_Right
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// if(row.Material_Quantity != null && row.Per_Material_Cost != null)
+										// {
+										// 	row.Total_Material_Cost=row.Material_Quantity * row.Per_Material_Cost;
+										// }
+										// Initialize the total variable
+										totalValue = 0.0;
+										// Iterate through each row in the subform
+										for each  row in input.Material_Costs
+										{
+											// Sum the desired field, using ifnull to avoid errors with empty fields
+											totalValue = totalValue + ifnull(row.Total_Material_Cost,0.0);
+										}
+										// Update a field in the main form with the calculated total
+										old = Customer_Request[Select_Service != null];
+										new = Service_By_Organization[Service_Name == old.Select_Service.Service_Name.totext()];
+										input.Total_Amount_To_Pay = totalValue + input.Travel_Charge + new.Total_Amount;
+										// EmployeeDetails = Employees [ ID != 0 ].sum(amount);
+										// input.Total = Service_Complete.Material_Cost[ID != 0].Sum(Service_Complete.Material_Cost.Total_Material_Cost);
+						)
+					}
+				}
+
+			}
+			Generate_QR_Code as "Generate QR Code"
+			{
+				type =  form
+				form = Service_To_Complete
+
+				record event = on add or edit
+
+				on user input of Payment_Type
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Payment_Type == "UPI Payment")
+										{
+											// 1. Show the QR field (ensures it is visible)
+											show logo;
+											show Payment_QR_Code;
+											// 2. Configuration
+											vpa = "manikandans250903@okaxis";
+											merchantName = "Service amount";
+											currency = "INR";
+											// Ensure we are using the correct field for the amount
+											// If your field is 'Total', change 'Total_amount' to 'Total'
+											amountStr = ifnull(input.Total_Amount_To_Pay,0).toString();
+											// Handle ID for new records
+											currentID = ifnull(input.ID,"0").toString();
+											transactionNote = "Payment for Guest-" + currentID;
+											// 3. Advanced UPI Parameters (Fixes the 'Add Bank Account' issue)
+											merchantCode = "0000";
+											// Standard generic code
+											transactionRef = "TXN" + zoho.currenttime.toLong();
+											// Generates a unique reference
+											// 4. Build and Encode
+											encodedName = zoho.encryption.urlEncode(merchantName);
+											encodedNote = zoho.encryption.urlEncode(transactionNote);
+											// Constructing the full UPI string with mc and tr parameters
+											upiString = "upi://pay?pa=" + vpa + "&pn=" + encodedName + "&am=" + amountStr + "&cu=" + currency + "&tn=" + encodedNote + "&mc=" + merchantCode + "&tr=" + transactionRef;
+											// 5. Generate QR URL
+											encodedUpi = zoho.encryption.urlEncode(upiString);
+											qrUrl = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + encodedUpi;
+											// 6. Update the Note field with the QR Image
+											// Added a safety check: Only show QR if amount > 0
+											if(input.Total_Amount_To_Pay > 0)
+											{
+												// 		displayImage = "<img src = ' " + https://static.punjabkesari.in/multimedia/2025_8image_12_40_410105077google.jpg + " 'style='border:2px solid #ccc; border-radius:10px;' /><br><p style='font-family:sans-serif;'><b>Amount to Pay: ₹" + amountStr + </img>"
+												input.Payment_QR_Code = "<div><br><img src='" + qrUrl + "' style='border:2px solid #ccc; border-radius:10px;' /><br><p style='font-family:sans-serif;'><b>Amount to Pay: ₹" + amountStr + "</b></p></div>";
+											}
+											else
+											{
+												input.Payment_QR_Code = "Please enter an amount to generate QR code.";
+											}
+										}
+										else
+										{
+											hide Payment_QR_Code;
+											hide logo;
+										}
+						)
+					}
+				}
+
+			}
+			Generate_the_invoice_for_ as "Generate the invoice for customer"
+			{
+				type =  form
+				form = Service_To_Complete
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											ticket_html = "";
+										ticket_html = ticket_html + "<html>";
+										ticket_html = ticket_html + "<head><meta charset='UTF-8'><title>Snacks invoice</title></head>";
+										ticket_html = ticket_html + "<body style='margin:0;padding:20px;background:#f4f6f8;font-family:Segoe UI,Arial;'>";
+										ticket_html = ticket_html + "<table width='100%' cellspacing='0' cellpadding='0'><tr><td align='center'>";
+										ticket_html = ticket_html + "<table width='600' style='background:#ffffff;border-radius:10px;padding:25px;'>";
+										ticket_html = ticket_html + "<tr><td style='text-align:center;border-bottom:2px dashed #ddd;padding-bottom:15px;'>";
+										new = Add_Organization[ID != null];
+										if(new.count() > 0)
+										{
+											ticket_html = ticket_html + "<h2 style='margin:0;color:#2c3e50;'>" + new.Company_Name + "</h2>";
+											ticket_html = ticket_html + "<p style='color:#777;font-size:10px;'>" + new.Company_Address + "</p>";
+											ticket_html = ticket_html + "<p style='color:#777;font-size:10px;'>" + new.Phone_Number + "</p>";
+										}
+										ticket_html = ticket_html + "<p style='color:#777;font-size:14px;'>Thank you for choosing our service !</p>";
+										ticket_html = ticket_html + "<img src='https://w7.pngwing.com/pngs/949/49/png-transparent-check-mark-computer-icons-symbol-green-fruit-miscellaneous-text-logo-thumbnail.png' style='width:25px; vertical-align:middle; margin-right:8px;'>";
+										// ticket_html = ticket_html + "<span style='background:#27ae60;color:#fff;padding:6px 14px;border-radius:20px;font-size:12px;'>PAID ✅</span>";
+										ticket_html = ticket_html + "</td></tr>";
+										// Start the Box Container
+										ticket_html = ticket_html + "<tr><td>";
+										// ticket_html = ticket_html + "<div style='border: 2px solid #ddd; border-radius: 10px; padding: 20px; background-color: #ffffff; box-shadow: 2px 2px 10px rgba(0,0,0,0.1);'>";
+										// Your Table inside the Box
+										ticket_html = ticket_html + "<table width='100%' style='font-size:14px; border-collapse: collapse;'>";
+										// Header Row (Optional - Looks nice in a box)
+										ticket_html = ticket_html + "<tr><td colspan='2' style='padding:10px; border-bottom:1px solid #eee; text-align: center; font-size:13px; font-weight:bold; color: #42464a;'>Service Summary</td></tr>";
+										// Data Rows - Fixed Labels
+										old = Customer_Detail[ID != null];
+										if(old.count() > 0)
+										{
+											ticket_html = ticket_html + "<tr><td style='padding:10px;color:#555; font-weight:bold;'>Customer Name</td><td style='padding:10px;'>" + old.Name + "</td></tr>";
+											ticket_html = ticket_html + "<tr><td style='padding:10px;color:#555; font-weight:bold;'>Phone Number</td><td style='padding:10px;'>" + old.Phone_Number + "</td></tr>";
+											ticket_html = ticket_html + "<tr><td style='padding:10px;color:#555; font-weight:bold;'>Email Address</td><td style='padding:10px;'>" + old.Email + "</td></tr>";
+											ticket_html = ticket_html + "<tr><td style='padding:10px;color:#555; font-weight:bold;'>Address</td><td style='padding:10px;'>" + old.Service_Address + "</td></tr>";
+											// 	ticket_html = ticket_html + "<tr><td style='padding:10px;color:#555; font-weight:bold;'>Service Type</td><td style='padding:10px;'>" + old.Service_By_Organization + "</td></tr>";
+										}
+										// Price Section with a small divider
+										ticket_html = ticket_html + "<tr><td colspan='2'><hr style='border:0; border-top:1px dashed #ccc;'></td></tr>";
+										bil = Customer_Request[ID != null];
+										gem = Service_By_Organization[Service_Name == bil.Select_Service.totext()];
+										if(gem.count() > 0)
+										{
+											ticket_html = ticket_html + "<tr><td style='padding:10px;color:#555;font-weight:bold;'>Service Price</td><td style='padding:10px;'>₹" + gem.Total_Amount + "</td></tr>";
+										}
+										ticket_html = ticket_html + "<tr><td style='padding:10px;color:#555;font-weight:bold;'>Travel Charge</td><td style='padding:10px;'>₹" + input.Travel_Charge + "</td></tr>";
+										ticket_html = ticket_html + "<tr><td style='padding:10px;color:#555;font-weight:bold;'>Material Cost</td><td style='padding:10px;'>₹" + input.Total_Amount_To_Pay + "</td></tr>";
+										// ticket_html = ticket_html + "<tr><td style='padding:10px;color:#555;font-weight:bold;'>Tax Amount(" + input.Tax_Percentage + "%)</td><td style='padding:10px;'>₹" +  + "</td></tr>";
+										// Total Amount Bold Row
+										ticket_html = ticket_html + "<tr style='background-color:#8d72723a;'><td style='padding:10px; font-weight:bold; color:#2c3e50;'>Total Payable</td><td style='padding:10px; font-weight:bold; font-size:16px; color:#e74c3c;'>₹" + input.Total_Amount_To_Pay + "</td></tr>";
+										ticket_html = ticket_html + "<tr><td style='padding:10px;color:#555;font-weight:bold;'>Payment Type</td><td style='padding:10px;'>₹" + input.Payment_Type + "</td></tr>";
+										// QR Code Section
+										ticket_html = ticket_html + "<tr><td style='padding:10px;color:#555;font-weight:bold;'>Payment QR</td><td style='padding:10px;'>" + "<img src='https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=" + input.Total_Amount_To_Pay + input.Travel_Charge + gem.Total_Amount + "' style='width:90px;height:90px; border:1px solid #eee;'>" + "</td></tr>";
+										// --- START OF FOOTER SECTION ---
+										ticket_html = ticket_html + "<tr><td style='padding-top:25px;'>";
+										ticket_html = ticket_html + "<table width='100%' style='border-top:1px solid #eee; padding-top:15px;'>";
+										// 1. Phone Row
+										ticket_html = ticket_html + "<tr><td style='padding:5px; vertical-align:middle;'>";
+										ticket_html = ticket_html + "<table border='0' cellspacing='0' cellpadding='0'><tr>";
+										ticket_html = ticket_html + "<td style='width:25px;'><img src='https://cdn-icons-png.flaticon.com/128/5585/5585846.png' style='width:14px; display:block;'></td>";
+										newa = Add_Organization[ID != null];
+										if(newa.count() > 0)
+										{
+											ticket_html = ticket_html + "<td style='font-size:12px; color:#777; line-height:14px;'>" + newa.Company_Name + "</td>";
+											ticket_html = ticket_html + "</tr></table></td></tr>";
+											// 2. Email Row
+											ticket_html = ticket_html + "<tr><td style='padding:5px; vertical-align:middle;'>";
+											ticket_html = ticket_html + "<table border='0' cellspacing='0' cellpadding='0'><tr>";
+											ticket_html = ticket_html + "<td style='width:25px;'><img src='https://cdn-icons-png.flaticon.com/512/542/542689.png' style='width:14px; display:block;'></td>";
+											ticket_html = ticket_html + "<td style='font-size:12px; color:#777; line-height:14px;'>" + newa.Company_Contact_Email + "</td>";
+											ticket_html = ticket_html + "</tr></table></td></tr>";
+											// 3. Location Row
+											ticket_html = ticket_html + "<tr><td style='padding:5px; vertical-align:middle;'>";
+											ticket_html = ticket_html + "<table border='0' cellspacing='0' cellpadding='0'><tr>";
+											ticket_html = ticket_html + "<td style='width:25px;'><img src='https://cdn-icons-png.flaticon.com/512/484/484167.png' style='width:14px; display:block;'></td>";
+											ticket_html = ticket_html + "<td style='font-size:12px; color:#777; line-height:14px;'>" + newa.Company_Address + "</td>";
+											ticket_html = ticket_html + "</tr></table></td></tr>";
+											ticket_html = ticket_html + "</table></td></tr>";
+										}
+										// Close the Box div
+										ticket_html = ticket_html + "</td></tr>";
+										ticket_html = ticket_html + "</body></html>";
+										pdfFile1 = zoho.file.convertToPDF(ticket_html);
+										//combining two messages to send in one message 
+										// intro_text = "Dear Guest," + " " + input.Customer_name1 + " " + " <br><br> Your reservation is confirmed. Please find your ticket below:<br><br>"; 
+										// final_message = intro_text + ticket_html; 
+										// Send Mail Task 
+										var = old.Email;
+										// info new.Company_Name;
+										// info old.Name;
+										// info gem.Total_Amount;
+										sendmail
+										[
+											from :"zentegrademo31@gmail.com"
+											to :"manikandansjobzen@gmail.com"
+											cc:"manikandansjobzen@gmail.com"
+											reply to :"manikandan@zentegra.com"
+											subject :"Invoice for your service"
+											message :ticket_html
+											Attachments :file:pdfFile1
+										]
+						)
+					}
+				}
+
+			}
+			Rescheduled_Service_Confi as "Rescheduled Service Confirmation To Customer"
+			{
+				type =  form
+				form = Reschedule_My_Service
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											tar_rec = Customer_Request[Customer_Email == input.Customer_Email_ID && Select_Service.Service_Name == input.Service_Name];
+										if(tar_rec.count() > 0)
+										{
+											tar_rec.Prefer_Date=input.Reschedule_Date;
+											tar_rec.Prefer_Time=input.Reschedule_Time;
+										}
+										msg = "Dear Customer, <br><br>Your service request has been successfully rescheduled on. <br>New Date: " + input.Reschedule_Date + "<br>New Time: " + input.Reschedule_Time.totext() + "<br><br> We appreciate your patience and look forward to serving you at the scheduled time. <br><br>Thank you for choosing our service. <br>Best regards,";
+										sendmail
+										[
+											from :"zentegrademo31@gmail.com"
+											to :input.Customer_Email_ID
+											cc:"manikandansjobzen@gmail.com"
+											reply to :"manikandan@zentegra.com"
+											subject :"Service Reschedule confirmed."
+											message :msg
+										]
+						)
+					}
+				}
+
+			}
+			Delete_The_customer_Data as "Delete The customer Data"
+			{
+				type =  form
+				form = Cancel_My_Request
+
+				record event = on add or edit
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = Customer_Request[Customer_Email == input.Customer_Email];
+										delete from Customer_Request[Customer_Email == input.Customer_Email];
+						)
+					}
+				}
+
+			}
+			Calculate_Tax_Percentage as "Calculate Tax Percentage"
+			{
+				type =  form
+				form = Service_By_Organization
+
+				record event = on add or edit
+
+				on user input of Tax_Percent
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											if(input.Price != null && input.Tax_Percent != null)
+										{
+											price = input.Price;
+											tax = input.Tax_Percent;
+											tax_per = tax / 100;
+											mul = tax_per * price;
+											input.Total_Amount = mul + input.Price;
+										}
+										else
+										{
+											input.Total_Amount = null;
+										}
+						)
+					}
+				}
+
+			}
+			Generate_Emp_ID as "Generate Emp ID"
+			{
+				type =  form
+				form = Add_Technician
+
+				record event = on add or edit
+
+				on user input of Technician_Address
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// 1. Get the name part of the email
+										zip_code = Add_Organization[Company_Address.postal_Code != null];
+										code = zip_code.Company_Address.postal_Code;
+										if(input.Technician_Phone_Number != null && zip_code != null)
+										{
+											phpart = input.Technician_Phone_Number.getsuffix("+91");
+											// 3. Combine them
+											input.Employee_ID = "EMP-" + code + phpart;
+										}
+										else
+										{
+											input.Employee_ID = null;
+										}
+						)
+					}
+				}
+
+			}
+			Loginuser_ID as "Loginuser ID"
+			{
+				type =  form
+				form = Customer_Detail
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Email = zoho.loginuserid;
+						)
+					}
+				}
+
+			}
+			Generate_Order_ID as "Generate Order ID"
+			{
+				type =  form
+				form = Customer_Request
+
+				record event = on add or edit
+
+				on user input of Prefer_Language_For_Service
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											// 1. Get the name part of the email
+										new = Customer_Detail[ID != null];
+										if(input.Prefer_Language_For_Service != null)
+										{
+											if(input.Service_Priority == "High")
+											{
+												zip_code = new.Service_Address.postal_Code;
+												phpart = new.Phone_Number.getsuffix("+91");
+												word = input.Service_Priority.getprefix("i");
+												// 3. Combine them
+												input.Service_Order_ID = "SE-" + word + reverse(zip_code + phpart);
+											}
+											else if(input.Service_Priority == "Low")
+											{
+												zip_code1 = new.Service_Address.postal_Code;
+												phpart1 = new.Phone_Number.getsuffix("+91");
+												word1 = input.Service_Priority.getprefix("o");
+												// 3. Combine them
+												input.Service_Order_ID = "SE-" + word1 + reverse(zip_code1 + phpart1);
+											}
+											else
+											{
+												Service_ID = null;
+											}
+										}
+										else
+										{
+											Service_ID = null;
+										}
+						)
+					}
+				}
+
+			}
+			Assign_EmailID as "Assign EmailID"
+			{
+				type =  form
+				form = Customer_Request
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = Customer_Detail[Email == zoho.loginuserid];
+										if(new.count() > 0)
+										{
+											input.Customer_Email = new.Email;
+										}
+										else
+										{
+											input.Customer_Email = null;
+											// 	alert "Please Enter Your Email ID.";
+										}
+						)
+					}
+				}
+
+			}
+			Assign_Email_ID as "Assign Email ID"
+			{
+				type =  form
+				form = Reschedule_My_Service
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = Customer_Request[Customer_Email == zoho.loginuserid];
+										if(new.count() > 0)
+										{
+											input.Customer_Email_ID = zoho.loginuserid;
+											input.Service_Name = new.Select_Service.Service_Name;
+											input.Previous_Prefer_Date = new.Prefer_Date;
+											input.Previous_Prefer_Time = new.Prefer_Time;
+										}
+										else
+										{
+											input.Customer_Email_ID = null;
+											input.Service_Name = null;
+											input.Previous_Prefer_Date = null;
+											input.Previous_Prefer_Time = null;
+										}
+						)
+					}
+				}
+
+			}
+			Assign_Email_Id1 as "Assign Email Id"
+			{
+				type =  form
+				form = Cancel_My_Request
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											new = Customer_Request[Customer_Email == zoho.loginuserid];
+										if(new.count() > 0)
+										{
+											input.Customer_Email = zoho.loginuserid;
+											input.Selected_Service = new.Select_Service.Service_Name;
+											input.Prefered_Date = new.Prefer_Date;
+											input.Prefered_Time = new.Prefer_Time;
+											input.Fault = new.Fault;
+											input.Service_Priority = new.Service_Priority;
+											input.Prefered_Language_For_Service = new.Prefer_Language_For_Service.Languages_Known;
+											input.Service_Order_ID = new.Service_Order_ID;
+										}
+										else
+										{
+											input.Customer_Email = null;
+											input.Selected_Service = null;
+											input.Prefered_Date = null;
+											input.Prefered_Time = null;
+											input.Fault = null;
+											input.Service_Priority = null;
+											input.Prefered_Language_For_Service = null;
+											input.Service_Order_ID = null;
+										}
+						)
+					}
+				}
+
+			}
+			Fetch_Technician_Email as "Fetch Technician Email"
+			{
+				type =  form
+				form = Customer_Request
+
+				record event = on add or edit
+
+				on user input of Prefer_Language_For_Service
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											nil = Add_Technician[Languages_Known == input.Prefer_Language_For_Service.Languages_Known && Service_Specialist.Service_Name == input.Select_Service.Service_Name];
+										if(nil.count() > 0)
+										{
+											input.Tech_Email = nil.Technician_Email;
+										}
+										else
+										{
+											input.Tech_Email = null;
+										}
+						)
+					}
+				}
+
+			}
+			Hide_fields as "Hide fields"
+			{
+				type =  form
+				form = Service_To_Complete
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											hide logo;
+						)
+					}
+				}
+
+			}
+			Email_ID as "Email ID"
+			{
+				type =  form
+				form = Cancel_My_Request
+
+				record event = on add or edit
+
+				on load
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											input.Customer_Email = zoho.loginuserid;
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+		functions
+		{
+			Redirect_And_Invoice as "Redirect And Invoice"
+			{
+				type =  functions
+				form = Customer_Request
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						openUrl("#Form:Service_To_Complete?zc_BgClr=#ffffff","popup window","height=710px,width=920px");
+					)
+					}
+				}
+			}
+			Assign_Technician_To_Fiel as "Assign Technician To Field"
+			{
+				type =  functions
+				form = Customer_Request
+				execution type = for each record	
+				on start
+				{
+					actions 
+					{
+					on click
+					(
+						nil = Add_Technician[Languages_Known == input.Prefer_Language_For_Service.Languages_Known && Service_Specialist.Service_Name == input.Select_Service.Service_Name];
+										if(nil.count() > 0)
+										{
+											sendmail
+											[
+												from :"zentegrademo31@gmail.com"
+												to :nil.Technician_Email
+												reply to :"manikandan@zentegra.com"
+												subject :"Your Low priority order approved by Admin."
+												message :"Its Test for technician"
+											]
+										}
+										info nil.Technician_Email;
+					)
+					}
+				}
+			}
+		}
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+	customize
+	{
+		icon
+		{
+			image = "image_1775471626655.png"
+		}
+	}
+
+	connections
+	{
+		zoho_books_connection123
+		(
+			displayname = "Zoho Books Connection123"
+			auth per env = true
+			connector = zohobooks
+			permissions = {"all_operations","create_account","create_bill","create_credit_note","create_customer","create_customer_payment","create_custom_module_record","create_expense","create_invoice","create_item","create_journal","create_location","create_purchase_order","create_quote","create_recurring_bill","create_recurring_expense","create_retainer_invoice","create_sales_order","create_vendor","create_vendor_credit","create_vendor_payment","delete_bill","delete_credit_note","delete_customer","delete_customer_payment","delete_expense","delete_invoice","delete_item","delete_journal","delete_purchase_order","delete_quote","delete_recurring_bill","delete_recurring_expense","delete_retainer_invoice","delete_sales_order","delete_vendor_credit","delete_vendor_payment","get_account","get_all_accounts","get_all_bills","get_all_credit_notes","get_all_currencies","get_all_customers","get_all_customer_payments","get_all_custom_modules","get_all_custom_module_records","get_all_expenses","get_all_invoices","get_all_items","get_all_journals","get_all_locations","get_all_organizations","get_all_projects","get_all_purchase_accounts","get_all_purchase_orders","get_all_quotes","get_all_recurring_bills","get_all_recurring_expenses","get_all_retainer_invoices","get_all_sales_accounts","get_all_sales_orders","get_all_states","get_all_stock_accounts","get_all_taxes","get_all_tax_authorities","get_all_tds_taxes","get_all_vendors","get_all_vendor_credits","get_all_vendor_payments","get_bill","get_credit_note","get_customer","get_customer_payment","get_custom_module_record","get_expense","get_invoice","get_item","get_journal","get_purchase_order","get_quote","get_recurring_bill","get_recurring_expense","get_retainer_invoice","get_sales_order","get_vendor","get_vendor_credit","get_vendor_payment","search_bills","search_customers","search_customer_payments","search_expenses","search_invoices","search_items","search_journals","search_purchase_orders","search_quotes","search_recurring_bills","search_recurring_expenses","search_sales_orders","search_vendors","search_vendor_credits","search_vendor_payments","sync_customers","sync_invoices","sync_items","sync_purchase_orders","sync_quotes","sync_sales_orders","sync_vendors","update_account","update_bill","update_credit_note","update_customer","update_customer_payment","update_custom_module_record","update_expense","update_invoice","update_item","update_journal","update_location","update_purchase_order","update_quote","update_recurring_bill","update_recurring_expense","update_retainer_invoice","update_sales_order","update_vendor","update_vendor_credit","update_vendor_payment"}
+		)
+	}
+	web
+	{
+		forms
+		{
+			form Add_Organization
+			{
+				label placement = left
+			}
+			form Add_Technician
+			{
+				label placement = left
+			}
+			form Cancel_My_Request
+			{
+				label placement = left
+			}
+			form Customer_Detail
+			{
+				label placement = left
+			}
+			form Customer_Request
+			{
+				label placement = left
+			}
+			form Reschedule_My_Service
+			{
+				label placement = left
+			}
+			form Service_By_Organization
+			{
+				label placement = left
+			}
+			form Service_To_Complete
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Organizations
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Company_Name as "Company Name"
+								Company_Started_Date as "Company Started Date"
+								Website
+								Phone_Number as "Phone Number"
+								LAN_Line_Number as "LAN Line Number"
+								Company_Contact_Email as "Company Contact Email"
+								Company_Address as "Company Address"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Company_Name as "Company Name"
+								Company_Started_Date as "Company Started Date"
+								Website
+								Phone_Number as "Phone Number"
+								LAN_Line_Number as "LAN Line Number"
+								Company_Contact_Email as "Company Contact Email"
+								Company_Address as "Company Address"
+								Admin_Name as "Admin Name"
+								Admin_Email as "Admin Email"
+								Admin_Phone_Number as "Admin Phone Number"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Service_By_Organization_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Select_Organization as "Select Organization"
+								Service_Name as "Service Name"
+								Service_Description as "Service Description"
+								Price
+								Tax_Percent as "Tax Percent"
+								Total_Amount as "Total Amount"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Select_Organization as "Select Organization"
+								Service_Name as "Service Name"
+								Service_Description as "Service Description"
+								Price
+								Tax_Percent as "Tax Percent"
+								Total_Amount as "Total Amount"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Technicians
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Technician_Name as "Technician Name"
+								Gender
+								Aadhar_Number as "Aadhar Number"
+								Technician_Phone_Number as "Technician Phone Number "
+								Technician_Email as "Technician Email"
+								Emergency_Contact as "Emergency Contact"
+								Technician_Address as "Technician Address "
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Technician_Name as "Technician Name"
+								Gender
+								Aadhar_Number as "Aadhar Number"
+								Technician_Phone_Number as "Technician Phone Number "
+								Technician_Email as "Technician Email"
+								Emergency_Contact as "Emergency Contact"
+								Technician_Address as "Technician Address "
+								Employee_ID as "Employee ID"
+								Languages_Known as "Languages Known"
+								Service_Specialist as "Service Specialist"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Customer_Details
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Name
+								Phone_Number as "Phone"
+								Email
+								Service_Address as "Service Address"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Name
+								Phone_Number as "Phone"
+								Email
+								Service_Address as "Service Address"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report All_Customer_Requests
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Select_Service as "Select Service"
+								Prefer_Date as "Prefer Date"
+								Prefer_Time as "Prefer Time"
+								Fault
+								Service_Priority as "Service Priority"
+								Prefer_Language_For_Service as "Prefer Language For Service"
+								Additional_Instructions as "Additional Instructions"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Select_Service as "Select Service"
+								Prefer_Date as "Prefer Date"
+								Prefer_Time as "Prefer Time"
+								Fault
+								Service_Priority as "Service Priority"
+								Prefer_Language_For_Service as "Prefer Language For Service"
+								Additional_Instructions as "Additional Instructions"
+								Service_Order_ID as "Service Order ID"
+								Customer_Email as "Customer Email"
+								Tech_Email as "Tech Email"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Reschedule_My_Service_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Service_Name as "Service Name"
+								Previous_Prefer_Date as "Previous Prefer Date"
+								Previous_Prefer_Time as "Previous Prefer Time"
+								Reason_For_Rescheduling as "Reason For Rescheduling"
+								Reschedule_Date as "Reschedule Date"
+								Reschedule_Time as "Reschedule Time"
+								Additional_Instructions as "Additional Instructions"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Service_Name as "Service Name"
+								Previous_Prefer_Date as "Previous Prefer Date"
+								Previous_Prefer_Time as "Previous Prefer Time"
+								Reason_For_Rescheduling as "Reason For Rescheduling"
+								Reschedule_Date as "Reschedule Date"
+								Reschedule_Time as "Reschedule Time"
+								Additional_Instructions as "Additional Instructions"
+								Customer_Email_ID as "Customer Email ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Service_Done
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Select_Service as "Select Service"
+								Prefer_Date as "Prefer Date"
+								Prefer_Time as "Prefer Time"
+								Fault
+								Service_Priority as "Service Priority"
+								Prefer_Language_For_Service as "Prefer Language For Service"
+								Additional_Instructions as "Additional Instructions"
+								Service_Order_ID as "Service Order ID"
+								Select_Service.Price as "Price"
+								Select_Service.Tax_Percent as "Tax Percent"
+								Select_Service.Total_Amount as "Total Amount"
+								"Service Done"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Select_Service as "Select Service"
+								Prefer_Date as "Prefer Date"
+								Prefer_Time as "Prefer Time"
+								Fault
+								Service_Priority as "Service Priority"
+								Prefer_Language_For_Service as "Prefer Language For Service"
+								Additional_Instructions as "Additional Instructions"
+								Service_Order_ID as "Service Order ID"
+								Customer_Email as "Customer Email"
+								Tech_Email as "Tech Email"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Cancel_My_Request_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Prefered_Date as "Prefered Date"
+								Prefered_Time as "Prefered Time"
+								Selected_Service as "Selected Service"
+								Fault
+								Service_Priority as "Service Priority"
+								Prefered_Language_For_Service as "Prefered Language For Service"
+								Service_Order_ID as "Service Order ID"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Prefered_Date as "Prefered Date"
+								Prefered_Time as "Prefered Time"
+								Selected_Service as "Selected Service"
+								Fault
+								Service_Priority as "Service Priority"
+								Prefered_Language_For_Service as "Prefered Language For Service"
+								Service_Order_ID as "Service Order ID"
+								Above_Information_Are_Correct as "Above Information Are Correct"
+								Cancel_My_Request as "Cancel My Request"
+								Reason
+								Customer_Email as "Customer Email"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Service_To_Complete_Report
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								All_Details_Are_Right as "All Details Are Right"
+								Total_Amount_To_Pay as "Total Amount To Pay"
+								Payment_Type as "Payment Type"
+								Service_Completed as "Service Completed "
+								Service_Completed1 as "Service Completed "
+								Travel_Charge as "Travel Charge"
+								Material_Costs.Material_Quantity as "Material Costs"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Travel_Charge as "Travel Charge"
+								Material_Costs.Material_Quantity as "Material Costs"
+								All_Details_Are_Right as "All Details Are Right"
+								Total_Amount_To_Pay as "Total Amount To Pay"
+								Payment_Type as "Payment Type"
+								Service_Completed as "Service Completed "
+								Service_Completed1 as "Service Completed "
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+			report Assign_Customer_Request_To_Technician
+			{
+				quickview
+				(
+					layout
+					(
+		 				type = -1
+						datablock1
+						(
+							layout type = -1
+							fields
+							(
+								Select_Service as "Select Service"
+								Prefer_Date as "Prefer Date"
+								Prefer_Time as "Prefer Time"
+								Fault
+								Service_Priority as "Service Priority"
+								Prefer_Language_For_Service as "Prefer Language For Service"
+								Additional_Instructions as "Additional Instructions"
+								Select_Service.Service_Name as "Service Name"
+								"Assign Technician"
+								Prefer_Language_For_Service.Technician_Email as "Technician Email"
+								Customer_Email as "Customer Email"
+								Service_Order_ID as "Service Order ID"
+								Prefer_Language_For_Service.Technician_Email as "Technician Email"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+						record
+						(
+							Edit   	   
+							Duplicate   	   
+							Delete   	   
+    					)
+    				)
+    				action
+    				(
+						on click
+						(
+							View Record   	   
+    					)
+						on right click
+						(
+							Edit   	   
+							Delete   	   
+							Duplicate   	   
+							View Record   	   
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+		 				type = 1
+						datablock1
+						(
+							layout type = -2
+							fields
+							(
+								Select_Service as "Select Service"
+								Prefer_Date as "Prefer Date"
+								Prefer_Time as "Prefer Time"
+								Fault
+								Service_Priority as "Service Priority"
+								Prefer_Language_For_Service as "Prefer Language For Service"
+								Additional_Instructions as "Additional Instructions"
+								Service_Order_ID as "Service Order ID"
+								Customer_Email as "Customer Email"
+							)
+						)
+					)
+					menu
+    				(
+    	 				header
+    	 				(
+    		 				Edit 
+    		 				Duplicate 
+    		 				Delete 
+    	 				)
+    				)
+				)
+			}
+		}
+		menu
+		{
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section Home
+				{
+					displayname = "Home"
+					icon = "users-2-home"
+					page Home
+					{
+						icon = "users-2-home"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Admin
+				{
+					displayname = "Admin"
+					icon = "business-scale"
+					form  Add_Organization
+					{
+						icon = "tech-2-l-add"
+					}
+					form  Service_By_Organization
+					{
+						icon = "business-scale"
+					}
+					form  Add_Technician
+					{
+						icon = "tech-2-l-add"
+					}
+					report Assign_Customer_Request_To_Technician
+					{
+						icon = "users-2-contacts-44"
+					}
+				}
+				section Customer
+				{
+					displayname = "Customer"
+					icon = "users-2-contacts-44"
+					form  Customer_Detail
+					{
+						icon = "users-2-contacts-44"
+					}
+					form  Customer_Request
+					{
+						icon = "users-2-contacts-44"
+					}
+					form  Reschedule_My_Service
+					{
+						icon = "health-notebook"
+					}
+					form  Cancel_My_Request
+					{
+						icon = "media-1-action-74"
+					}
+				}
+				section Technician
+				{
+					displayname = "Technician"
+					icon = "users-2-child"
+					report Service_Done
+					{
+						icon = "users-2-contacts-44"
+					}
+				}
+				section Reports
+				{
+					displayname = "Reports"
+					icon = "shopping-delivery-fast"
+					report All_Organizations
+					{
+						icon = "tech-desktop"
+					}
+					report Service_By_Organization_Report
+					{
+						icon = "tech-desktop"
+					}
+					report All_Technicians
+					{
+						icon = "tech-desktop"
+					}
+					form  Service_To_Complete
+					{
+						icon = "shopping-delivery-fast"
+					}
+					report All_Customer_Details
+					{
+						icon = "tech-desktop"
+					}
+					report All_Customer_Requests
+					{
+						icon = "tech-desktop"
+					}
+					report Service_To_Complete_Report
+					{
+						icon = "tech-desktop"
+					}
+					report Reschedule_My_Service_Report
+					{
+						icon = "tech-desktop"
+					}
+					report Cancel_My_Request_Report
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			layout
+			{
+				theme = "theme_4"
+			}
+			font = "lato"
+			color options
+			{
+				color = "11"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Add_Organization
+			{
+				label placement = auto
+			}
+			form Add_Technician
+			{
+				label placement = auto
+			}
+			form Cancel_My_Request
+			{
+				label placement = auto
+			}
+			form Customer_Detail
+			{
+				label placement = auto
+			}
+			form Customer_Request
+			{
+				label placement = auto
+			}
+			form Reschedule_My_Service
+			{
+				label placement = auto
+			}
+			form Service_By_Organization
+			{
+				label placement = auto
+			}
+			form Service_To_Complete
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Add_Organization
+			{
+				label placement = auto
+			}
+			form Add_Technician
+			{
+				label placement = auto
+			}
+			form Cancel_My_Request
+			{
+				label placement = auto
+			}
+			form Customer_Detail
+			{
+				label placement = auto
+			}
+			form Customer_Request
+			{
+				label placement = auto
+			}
+			form Reschedule_My_Service
+			{
+				label placement = auto
+			}
+			form Service_By_Organization
+			{
+				label placement = auto
+			}
+			form Service_To_Complete
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = yellow
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
